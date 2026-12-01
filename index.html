@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="Aadesh Upadhaya — cybersecurity student exploring security, networks, Linux, and ethical hacking." />
+  <title>Aadesh Upadhaya | Cybersecurity Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --panel: rgba(13, 28, 47, .78);
+      --panel-solid: #0d1c2f;
+      --text: #edf5ff;
+      --muted: #9aacc2;
+      --line: rgba(148, 177, 207, .16);
+      --accent: #4de2b1;
+      --accent-2: #63a9ff;
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; min-width: 320px; background:
+        radial-gradient(ellipse at 80% 4%, rgba(42, 110, 160, .18), transparent 34rem),
+        radial-gradient(ellipse at 8% 38%, rgba(31, 174, 135, .09), transparent 28rem),
+        var(--bg);
+      color: var(--text); font-family: var(--sans); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(7, 17, 31, .78); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(77,226,177,.45);
+      border-radius: 10px; color: var(--accent); font: 500 14px var(--mono); background: rgba(77,226,177,.07);
+    }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: .88rem; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 10px; padding: 8px 11px; cursor: pointer; }
+    .hero { min-height: 690px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 70px; padding-block: 88px 100px; }
+    .eyebrow { color: var(--accent); font: 500 .76rem var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 18px 0 12px; font-size: clamp(2.8rem, 6vw, 5.35rem); line-height: 1.04; letter-spacing: -.075em; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
+    .hero-copy strong { color: var(--text); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 18px; border-radius: 10px; border: 1px solid var(--line); font-weight: 700; font-size: .9rem; transition: transform .2s, border-color .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(77,226,177,.6); }
+    .btn-primary { background: var(--accent); color: #041710; border-color: var(--accent); }
+    .btn-secondary { background: rgba(255,255,255,.025); }
+    .terminal-line { margin-top: 34px; color: #71869f; font: .76rem var(--mono); }
+    .terminal-line b { color: var(--accent); font-weight: 400; }
+    .portrait-wrap { position: relative; width: min(100%, 370px); justify-self: center; }
+    .portrait-wrap::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid rgba(77,226,177,.45); border-radius: 22px; }
+    .portrait-card { position: relative; padding: 10px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, rgba(25,48,71,.95), rgba(8,20,34,.96)); box-shadow: 0 30px 90px rgba(0,0,0,.35); }
+    .portrait-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 24%; border-radius: 14px; filter: saturate(.88); }
+    .portrait-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 5px 5px; font: .72rem var(--mono); color: var(--muted); }
+    .online { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); }
+    .online::before { content: ""; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 12px var(--accent); }
+    section { padding-block: 78px; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    .section-kicker { color: var(--accent); font: .73rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 8px 0 0; font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.06em; line-height: 1.15; }
+    .section-note { max-width: 390px; color: var(--muted); font-size: .9rem; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 25px; }
+    .about-text { color: var(--muted); margin: 0; }
+    .about-text strong { color: var(--text); }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fact { padding: 15px; border-radius: 12px; background: rgba(255,255,255,.025); border: 1px solid var(--line); }
+    .fact small { display: block; color: var(--muted); font: .7rem var(--mono); margin-bottom: 5px; }
+    .fact strong { font-size: .95rem; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .skill-card { padding: 22px; border-radius: 15px; border: 1px solid var(--line); background: var(--panel); min-height: 180px; }
+    .skill-icon { color: var(--accent); font: 1.2rem var(--mono); }
+    .skill-card h3 { margin: 13px 0 7px; font-size: 1rem; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .tag { border: 1px solid rgba(99,169,255,.24); background: rgba(99,169,255,.07); color: #b9d7ff; padding: 7px 11px; border-radius: 8px; font: .72rem var(--mono); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .project { position: relative; padding: 23px; border: 1px solid var(--line); border-radius: 15px; background: var(--panel); }
+    .project-top { display: flex; align-items: center; justify-content: space-between; color: var(--accent); font: .72rem var(--mono); }
+    .project h3 { margin: 17px 0 8px; font-size: 1.1rem; }
+    .project p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .project .tag-list { margin-top: 17px; }
+    .project-placeholder { border-style: dashed; background: rgba(13,28,47,.38); }
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 32px; border: 1px solid rgba(77,226,177,.25); border-radius: 18px; background: linear-gradient(110deg, rgba(77,226,177,.08), rgba(99,169,255,.06)); }
+    .contact-panel p { margin: 9px 0 0; color: var(--muted); }
+    footer { padding: 27px 0 35px; color: #71869f; font: .72rem var(--mono); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    @media (max-width: 800px) {
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 55px; padding-block: 70px 82px; }
+      .hero-copy { max-width: 680px; }
+      .portrait-wrap { width: min(75%, 340px); }
+      .about-grid { grid-template-columns: 1fr; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 22px 22px; background: #091626; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .hero { padding-block: 60px 70px; gap: 45px; }
+      h1 { font-size: clamp(2.65rem, 13vw, 4rem); }
+      .hero-copy { font-size: .98rem; }
+      section { padding-block: 60px; }
+      .skill-grid, .project-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: auto; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 24px; }
+      .facts { gap: 9px; }
+      .fact { padding: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Aadesh Upadhaya home">
+        <span class="brand-mark">AU</span><span>AADESH<span style="color:var(--accent)">.</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#focus">Focus areas</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Cybersecurity student · aspiring security professional</div>
+        <h1>Securing the<br><span>digital world.</span></h1>
+        <p class="hero-copy">
+          Hey, I'm <strong>Aadesh Upadhaya</strong> — a cybersecurity student interested in how systems work,
+          where they break, and how to make them stronger. I enjoy exploring Linux, networks, and practical security.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="#contact">Get in touch</a>
+        </div>
+        <div class="terminal-line"><b>root@aadesh</b>:~$ whoami <span style="color:var(--text)">curious mind. ethical approach.</span></div>
+      </div>
+      <div class="portrait-wrap">
+        <div class="portrait-card">
+          <img src="portfolio.jpeg" alt="Portrait of Aadesh Upadhaya" />
+          <div class="portrait-caption"><span>AADESH UPADHAYA</span><span class="online">OPEN TO CONNECT</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">01 / About me</div><h2>Curiosity is my first tool.</h2></div>
+          <p class="section-note">Building a strong foundation in cybersecurity, one system and one challenge at a time.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p class="about-text">
+              I'm <strong>Aadesh Upadhaya</strong>, a 20-year-old cybersecurity student. I'm developing my skills
+              through hands-on exploration of operating systems, networking, programming, and security concepts.
+              My approach is simple: stay curious, think critically, and use technical skills responsibly.
+            </p>
+          </div>
+          <div class="panel facts">
+            <div class="fact"><small>NAME</small><strong>Aadesh Upadhaya</strong></div>
+            <div class="fact"><small>AGE</small><strong>20 years</strong></div>
+            <div class="fact"><small>FIELD</small><strong>Cybersecurity</strong></div>
+            <div class="fact"><small>APPROACH</small><strong>Ethical & curious</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">02 / Focus areas</div><h2>What I'm exploring.</h2></div>
+          <p class="section-note">Areas of interest and ongoing skill development — not a list of certifications.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card"><div class="skill-icon">01 //</div><h3>Network Security</h3><p>Understanding network protocols, traffic, ports, and common security weaknesses.</p></article>
+          <article class="skill-card"><div class="skill-icon">02 //</div><h3>Linux & Systems</h3><p>Working with the command line, system tools, permissions, and troubleshooting.</p></article>
+          <article class="skill-card"><div class="skill-icon">03 //</div><h3>Ethical Hacking</h3><p>Learning security testing methods in authorized labs and controlled environments.</p></article>
+          <article class="skill-card"><div class="skill-icon">04 //</div><h3>Web Security</h3><p>Exploring web technologies and common application security risks.</p></article>
+          <article class="skill-card"><div class="skill-icon">05 //</div><h3>Python & Automation</h3><p>Using scripts to automate repetitive tasks and inspect system information.</p></article>
+          <article class="skill-card"><div class="skill-icon">06 //</div><h3>Threat Awareness</h3><p>Learning to recognize suspicious behavior, analyze indicators, and improve defenses.</p></article>
+        </div>
+        <div class="tag-list" aria-label="Technologies and topics">
+          <span class="tag">Linux</span><span class="tag">Python</span><span class="tag">Networking</span><span class="tag">HTML / CSS</span><span class="tag">Bash</span><span class="tag">Security fundamentals</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">03 / Selected work</div><h2>Projects & practice.</h2></div>
+          <p class="section-note">A space for practical builds, lab write-ups, and experiments. Add only work you can demonstrate.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-top"><span>PROJECT / 001</span><span>IN PROGRESS</span></div>
+            <h3>Stay-Safe Security Review</h3>
+            <p>A code-review practice project focused on identifying potential bugs, understanding impact, and reporting findings responsibly.</p>
+            <div class="tag-list"><span class="tag">Code review</span><span class="tag">Bug analysis</span><span class="tag">Git</span></div>
+          </article>
+          <article class="project project-placeholder">
+            <div class="project-top"><span>PROJECT / 002</span><span>COMING SOON</span></div>
+            <h3>Your next security project</h3>
+            <p>Replace this card with a project you have completed. Include its purpose, tools used, what you built, and a link to the source code.</p>
+            <div class="tag-list"><span class="tag">Add your tools</span><span class="tag">Add repository link</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div><div class="section-kicker">04 / Contact</div><h2>Let's connect.</h2><p>Interested in cybersecurity, collaboration, or sharing ideas? Reach out.</p></div>
+          <div class="hero-actions" style="margin:0">
+            <!-- Replace the placeholder email and profile links with your real details. -->
+            <a class="btn btn-primary" href="mailto:your.email@example.com">Email me ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner"><span>© <span id="year"></span> Aadesh Upadhaya</span><span>Built with curiosity & a security-first mindset.</span></div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector("#menuToggle");
+    const navLinks = document.querySelector("#navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
